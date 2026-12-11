@@ -1,0 +1,47 @@
+{
+  "id": "sl_original",
+  "title": "StreamLive Original",
+  "author": "StreamLive",
+  "stickers": [
+    {
+      "id": "hi",
+      "file": "stickers/sl_original/hi.json",
+      "emoji": "hi"
+    },
+    {
+      "id": "love",
+      "file": "stickers/sl_original/love.json",
+      "emoji": "love"
+    },
+    {
+      "id": "wow",
+      "file": "stickers/sl_original/wow.json",
+      "emoji": "wow"
+    },
+    {
+      "id": "ok",
+      "file": "stickers/sl_original/ok.json",
+      "emoji": "ok"
+    },
+    {
+      "id": "sad",
+      "file": "stickers/sl_original/sad.json",
+      "emoji": "sad"
+    },
+    {
+      "id": "fire",
+      "file": "stickers/sl_original/fire.json",
+      "emoji": "fire"
+    },
+    {
+      "id": "game",
+      "file": "stickers/sl_original/game.json",
+      "emoji": "game"
+    },
+    {
+      "id": "live",
+      "file": "stickers/sl_original/live.json",
+      "emoji": "live"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>StreamTalk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://storage.googleapis.com; style-src 'self' 'unsafe-inline'; img-src * data: blob:; media-src * data: blob:; connect-src * data: blob: https://cdn.jsdelivr.net https://storage.googleapis.com; frame-src https: http:; font-src 'self' data:; worker-src 'self' blob: https://cdn.jsdelivr.net;">
+<link rel="stylesheet" href="talk.css">
+<link rel="stylesheet" href="desktop.css">
+</head>
+<body>
+<div id="splash"><div class="lg"></div><b>StreamTalk</b></div>
+<div id="app">
+  <aside id="side">
+    <div class="logo"><i></i><b>StreamTalk</b></div>
+    <input id="sidesearch" placeholder="Поиск" autocomplete="off">
+    <button data-tab="home" class="on"><i data-i="home"></i><span>Для вас</span></button>
+    <button data-tab="live"><i data-i="live"></i><span>LIVE</span></button>
+    <button data-tab="friends"><i data-i="users"></i><span>Друзья</span></button>
+    <button data-tab="inbox"><i data-i="msg"></i><span>Сообщения</span></button>
+    <button data-tab="me"><i data-i="user"></i><span>Профиль</span></button>
+    <button data-tab="plus" class="upl"><i data-i="plus"></i><span>Создать</span></button>
+    <button data-tab="svc"><i data-i="globe"></i><span>Сервисы</span></button>
+    <button data-tab="set"><i data-i="gear"></i><span>Настройки</span></button>
+    <div class="hints">Стрелки вверх/вниз — следующее видео<br>Пробел — пауза · L — лайк · M — звук</div>
+  </aside>
+  <div id="main">
+    <div id="stage"></div>
+    <nav id="tabbar">
+      <button data-tab="home" class="on"><i data-i="home"></i><span>Главная</span></button>
+      <button data-tab="friends"><i data-i="users"></i><span>Друзья</span></button>
+      <button data-tab="plus" class="plus"><b>+</b></button>
+      <button data-tab="inbox"><i data-i="msg"></i><span>Входящие</span><em id="badge" class="hide"></em></button>
+      <button data-tab="me"><i data-i="user"></i><span>Профиль</span></button>
+    </nav>
+  </div>
+</div>
+<div id="sheet-root"></div>
+<div id="toast"></div>
+<script src="android-shim.js"></script>
+<script src="vendor/hls.min.js"></script>
+<script src="icons.js"></script>
+<script src="player.js"></script>
+<script src="talk.js"></script>
+<script src="extras.js"></script>
+<script src="ar-masks.js"></script>
+<script src="live.js"></script>
+<script src="community.js"></script>
+<script src="desktop-ui.js"></script>
+</body>
+</html>

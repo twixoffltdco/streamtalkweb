@@ -1,0 +1,116 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android)
+SHA-256-Digest-Manifest: 7f9u7OA8+qAobfibN3YnCuIufv9K2YDtisIzn/VFDg0=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA-256-Digest: iiWVEQE+GXUJ1gVySCjrLpvneJVEhdTd+CFrSF2hv/w=
+
+Name: assets/www/android-shim.js
+SHA-256-Digest: pIhEG55PPPdPFPYdy5bPdsiM6x//LJ2G+vOc11lEVYw=
+
+Name: assets/www/ar-masks.js
+SHA-256-Digest: n5U+KxVTgq1j63exl26Xg6yALhffK0EfWoSJPrORyC8=
+
+Name: assets/www/community.js
+SHA-256-Digest: z6wVbnW2w/yFFvKOfaNDBNaUj7kninyFV4KYpeLcdRQ=
+
+Name: assets/www/extras.js
+SHA-256-Digest: fVgI/BPN/1Scs9uAL5ouOpuMPtO97PvC++Xw3Ptgnlg=
+
+Name: assets/www/games/game.js
+SHA-256-Digest: BZ7xNj9dRwJkk/VUPy29tfgxCPEVeHIUepkdHybBcIk=
+
+Name: assets/www/games/native_store.js
+SHA-256-Digest: lYyYelH+jqNkhF3+oViElIXdnfiS4uNlRUK3jl7R71g=
+
+Name: assets/www/games/net.js
+SHA-256-Digest: kB9HNIwb160YYp3dMYXPphRLEEQLH7EorhECW9RtHHg=
+
+Name: assets/www/games/studio.js
+SHA-256-Digest: AwGYKdV2clUAOiplQTOktbj2qjcr3w4nygvkYhdWstk=
+
+Name: assets/www/games/vendor/peerjs.min.js
+SHA-256-Digest: 7E/oJ4xwzcaSRS7tdAzqrZ3hnJX/GQKYsfs8HDToGB4=
+
+Name: assets/www/games/vendor/three.min.js
+SHA-256-Digest: Da5Lp1vcPmnwRdvRNQo+oV80vcJ3branbwMMe1vnU7Q=
+
+Name: assets/www/games/world.js
+SHA-256-Digest: coVFH8xKdELaFYxpGbbuPl6E8YUeWal8YZwVpCiFBAM=
+
+Name: assets/www/icons.js
+SHA-256-Digest: VLiTfPmphv6wsxwYq7bFDdtA0u5LUis9/6sfdp2lmv0=
+
+Name: assets/www/index.html
+SHA-256-Digest: 8fHLHc4dEcqfHCCE+vtRJq06rjfaVXwnT3m/SFOx5kA=
+
+Name: assets/www/live.js
+SHA-256-Digest: DbG+pr2kR/LGPl0sQfMZ/Cwds9qsttw8qOOht4QMnpw=
+
+Name: assets/www/player.js
+SHA-256-Digest: lN7Q/Lh8chIPEn1PaWA4M0nsJXjbXjgafybOJUuHyaE=
+
+Name: assets/www/stickers/sl_original/fire.json
+SHA-256-Digest: 60f82j75ggqJptg4MFGUSUw+DLM0LUF84nENMwEV6sc=
+
+Name: assets/www/stickers/sl_original/game.json
+SHA-256-Digest: 0giMpaDGdG5NI/l54lU1hNJxbAu1CqKoWaHcGpo4Y1c=
+
+Name: assets/www/stickers/sl_original/hi.json
+SHA-256-Digest: I/cR7NLtvCFuALlM9VSbxHGcjBeIqnEjPOdrmOqkS3U=
+
+Name: assets/www/stickers/sl_original/live.json
+SHA-256-Digest: /ZLBUS7cEH3JauxKMHEZJ7JrbFM4YBU+gqk07HY86J8=
+
+Name: assets/www/stickers/sl_original/love.json
+SHA-256-Digest: ktSVNkonCGfJCStGN2Qx7IHH/R389Fdh5lUxbt7LQn0=
+
+Name: assets/www/stickers/sl_original/ok.json
+SHA-256-Digest: 1vmY4FgCcSA+QcIODUZWxwdoXCekld0RkpmoXgrhaN8=
+
+Name: assets/www/stickers/sl_original/pack.json
+SHA-256-Digest: UlfGltgBaJQGtT5C6aWcOFnUyh4EQVFu2L+CXxU3nAU=
+
+Name: assets/www/stickers/sl_original/sad.json
+SHA-256-Digest: i/MlC4wU7BzINWkwpnqfKjsADzqyvwMEK3s8CE9ImrA=
+
+Name: assets/www/stickers/sl_original/wow.json
+SHA-256-Digest: kP1+meLPVuzvzH6Wtl6RYA1ZMo7EMsXr3l6YFqftzTE=
+
+Name: assets/www/talk.css
+SHA-256-Digest: EODbCw9gJmCmM2o8LomWjdk63I+jC8qPuD3kSm9CFaE=
+
+Name: assets/www/talk.js
+SHA-256-Digest: ZMfiLokjd0Vn31TTybe/JTSchdC1dgplpGTr+cOS8Kg=
+
+Name: assets/www/vendor/hls.min.js
+SHA-256-Digest: NqZsmrH0dbNM/pj7YGzi9kqzw7yiojrSxo/vAGKtfBI=
+
+Name: assets/www/vendor/lottie.min.js
+SHA-256-Digest: /A9klZp3aOyMSGEawUzU5JRnCA33qJPs8xQoJhIOiQA=
+
+Name: classes.dex
+SHA-256-Digest: fJ2Hv9Ctycqi0MLzpodwhF4QUNchZ3jLLkITt99dIh8=
+
+Name: res/mipmap-hdpi-v4/ic_launcher.png
+SHA-256-Digest: L1IgTwBzdeiRJktG2FQHSuPczrrqDqOgelPUEKrYb8o=
+
+Name: res/mipmap-mdpi-v4/ic_launcher.png
+SHA-256-Digest: DJUXUYBw+FK3nDj1VgL66V6vrRH+7QMoQ6zg6hdgmmQ=
+
+Name: res/mipmap-xhdpi-v4/ic_launcher.png
+SHA-256-Digest: Qtg34PuIItJsRQZuFLjUsdyJHw9UiBNScQZFvDqXcWI=
+
+Name: res/mipmap-xxhdpi-v4/ic_launcher.png
+SHA-256-Digest: FCdC8nNzcO9FPf0vZHxSq80Z19bUUT7RQPbJNIJRyJQ=
+
+Name: res/mipmap-xxxhdpi-v4/ic_launcher.png
+SHA-256-Digest: jnzXd0zo0N3WT9cKu7LQfq1n9yIiioph8W6dwA7xM2I=
+
+Name: res/xml/network_security_config.xml
+SHA-256-Digest: mAMbNKm77znTANPKJmC2sK/YqU5inn26BWxdC0ZELfA=
+
+Name: resources.arsc
+SHA-256-Digest: VpqMnH7it5wFPZx5jBXNFNi+XAEJg5WJhcF55ZkcsCo=
+
