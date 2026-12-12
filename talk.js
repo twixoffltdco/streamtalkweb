@@ -1,4 +1,4 @@
-window.APP_VERSION="2.4.3";
+window.APP_VERSION="2.4.4";
 'use strict';
 /* StreamTalk — TikTok-style клиент поверх StreamLive API */
 (function(){
@@ -36,12 +36,37 @@ try{
     ls.set('base',S.base);
   }
 }catch(_){}
+
+try{
+  if(/tatnet\.app$/i.test(location.hostname)){
+    // don't trust cached mirror that always fails CORS from browser
+    const cached=ls.get('base',null);
+    if(cached && /blyz\.ru|freedev\.app|web1337\.net/i.test(cached)){
+      // keep list but re-probe every load
+    }
+  }
+}catch(_){}
+
 async function rq(path,o){const t0=Date.now();const r=await rq0(path,o);try{if(!(o&&o.quiet)&&window.ST&&ST.ext&&ST.ext.net){if(r.network)ST.ext.net.fail();else ST.ext.net.ok(Date.now()-t0)}}catch(_){}return r}
 
 function normalizeApiPath(path){
   // some hosts rewrite /api/foo.php -> /api/foo
   return path;
 }
+
+async function parseLoose(res){
+  const text=await res.text();
+  if(/aes\.js|Доступ ограничен|cf-browser|just a moment|challenge-platform/i.test(text)){
+    const err=new Error('CHALLENGE');
+    err.challenge=true; err.text=text.slice(0,200);
+    throw err;
+  }
+  try{return JSON.parse(text)}catch(_){}
+  const a=text.indexOf('{'),b=text.lastIndexOf('}');
+  if(a>=0&&b>a){try{return JSON.parse(text.slice(a,b+1))}catch(_){}}
+  return null;
+}
+
 async function fetchApi(base, path, o){
   o=o||{};
   const attempts=[];
@@ -63,27 +88,27 @@ async function fetchApi(base, path, o){
       if(!d){
         last={ok:false,error:'Сервер вернул не JSON (HTTP '+res.status+')',status:res.status,notJson:true};
         if(res.status===404||res.status===301||res.status===302) continue;
-        // HTML challenge / geo block
-        if(res.status===403) return {ok:false,error:'API ограничил доступ (гео/VPN/антибот). Для web нужен proxy на вашем домене.',status:403,notJson:true};
+        if(res.status===403) return {ok:false,error:'API ограничил доступ (гео/VPN/антибот).',status:403,notJson:true};
         continue;
       }
       const ok=res.ok&&d&&d.ok!==false;
       return{ok,data:d,status:res.status,error:ok?null:(d&&d.error)||('Ошибка '+res.status)};
     }catch(e){
-      last={ok:false,network:true,error:String(e.message||e||'Нет соединения')};
+      if(e&&e.challenge){
+        last={ok:false,notJson:true,challenge:true,error:'Зеркало отдаёт антибот-страницу вместо API. Web с другого домена так не работает: (1) включите CORS на API, (2) или положите web на тот же домен что API, (3) или proxy /st-api на tatnet.'};
+        continue;
+      }
+      // CORS failures surface as TypeError: Failed to fetch
+      const msg=String(e.message||e||'Нет соединения');
+      last={ok:false,network:true,error:/Failed to fetch|NetworkError|CORS/i.test(msg)
+        ? ('Сеть/CORS: браузер блокирует '+base+' с '+location.origin+'. Нужен CORS на API или same-origin proxy.')
+        : msg};
     }
   }
   return last;
 }
 
 async function rq0(path,o){o=o||{};
-  const parseLoose=async(res)=>{
-    const text=await res.text();
-    try{return JSON.parse(text)}catch(_){}
-    const a=text.indexOf('{'),b=text.lastIndexOf('}');
-    if(a>=0&&b>a){try{return JSON.parse(text.slice(a,b+1))}catch(_){}}
-    return null;
-  };
   const viaBrowser=async()=>{
     return fetchApi(S.base, path, o);
   };
@@ -116,11 +141,10 @@ async function probeMirror(base){
         const r=await window.sl.fetch({base,path:p,method:'GET',query:q,apiKey:S.key||'',timeout:20000});
         if(r&&!r.network&&r.status&&r.status>0&&r.status<600)return true;
       }else{
-        const u=new URL(path.split('?')[0],base);
-        if(path.includes('native_home')){u.searchParams.set('type','channels');u.searchParams.set('limit','1')}
-        if(path.includes('streamtalk'))u.searchParams.set('action','ping');
-        const res=await fetch(u,{method:'GET',credentials:'include',headers:{'Accept':'application/json'}});
-        if(res&&res.status>0&&res.status<600)return true;
+        const r=await fetchApi(base, path.split('?')[0], {
+          query: path.includes('native_home')?{type:'channels',limit:1}:path.includes('streamtalk')?{action:'ping'}:undefined
+        });
+        if(r&&r.ok)return true;
       }
     }catch(_){}
   }
