@@ -1,4 +1,4 @@
-window.APP_VERSION="2.4.2-web";
+window.APP_VERSION="2.4.3";
 'use strict';
 /* StreamTalk — TikTok-style клиент поверх StreamLive API */
 (function(){
@@ -12,9 +12,70 @@ const toast=(t)=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clea
 const ls={get:(k,d)=>{try{const v=localStorage.getItem('st.'+k);return v==null?d:JSON.parse(v)}catch(_){return d}},set:(k,v)=>{try{localStorage.setItem('st.'+k,JSON.stringify(v))}catch(_){}}};
 
 /* ---------- Transport ---------- */
-const MIRRORS=['https://domtv.blyz.ru','https://streamlivetv.freedev.app','https://streamliveru.web1337.net'];
+const _CFG=window.__ST_CONFIG__||{};
+const MIRRORS=(function(){
+  const list=[];
+  if(_CFG.apiBase) list.push(String(_CFG.apiBase).replace(/\/$/,''));
+  if(_CFG.useRelativeApi) list.push(location.origin);
+  // same-origin proxy path as synthetic base (paths stay /api/...)
+  if(_CFG.proxyBase){
+    const pb=String(_CFG.proxyBase).replace(/\/$/,'');
+    list.push(pb.startsWith('http')?pb:(location.origin+pb));
+  }
+  list.push('https://domtv.blyz.ru','https://streamlivetv.freedev.app','https://streamliveru.web1337.net','https://platforma.blyz.ru');
+  return [...new Set(list.filter(Boolean))];
+})();
 const S={base:ls.get('base',MIRRORS[0]),user:ls.get('user',null),key:ls.get('key',''),tab:'home',sub:'rec'};
+// Web: prefer config base / relative proxy over stale localStorage mirror
+try{
+  if(_CFG.forceApiBase&&_CFG.apiBase){S.base=String(_CFG.apiBase).replace(/\/$/,'');ls.set('base',S.base)}
+  else if(_CFG.useRelativeApi){S.base=location.origin;ls.set('base',S.base)}
+  else if(_CFG.proxyBase){
+    const pb=String(_CFG.proxyBase).replace(/\/$/,'');
+    S.base=pb.startsWith('http')?pb:(location.origin+pb);
+    ls.set('base',S.base);
+  }
+}catch(_){}
 async function rq(path,o){const t0=Date.now();const r=await rq0(path,o);try{if(!(o&&o.quiet)&&window.ST&&ST.ext&&ST.ext.net){if(r.network)ST.ext.net.fail();else ST.ext.net.ok(Date.now()-t0)}}catch(_){}return r}
+
+function normalizeApiPath(path){
+  // some hosts rewrite /api/foo.php -> /api/foo
+  return path;
+}
+async function fetchApi(base, path, o){
+  o=o||{};
+  const attempts=[];
+  const p0=path.split('?')[0];
+  attempts.push(p0);
+  if(/\.php$/i.test(p0)) attempts.push(p0.replace(/\.php$/i,''));
+  else attempts.push(p0+'.php');
+  let last={ok:false,network:true,error:'Нет соединения'};
+  for(const p of [...new Set(attempts)]){
+    try{
+      const u=new URL(p, base.endsWith('/')?base:base+'/');
+      if(o.query){for(const k in o.query)if(o.query[k]!=null)u.searchParams.set(k,o.query[k])}
+      const h={'Accept':'application/json'};
+      if(S.key)h['X-API-KEY']=S.key;
+      let body;const method=o.method||'GET';
+      if(o.body&&method!=='GET'){h['Content-Type']='application/json';body=JSON.stringify(o.body)}
+      const res=await fetch(u.toString(),{method,headers:h,body,credentials:'include',mode:'cors'});
+      const d=await parseLoose(res);
+      if(!d){
+        last={ok:false,error:'Сервер вернул не JSON (HTTP '+res.status+')',status:res.status,notJson:true};
+        if(res.status===404||res.status===301||res.status===302) continue;
+        // HTML challenge / geo block
+        if(res.status===403) return {ok:false,error:'API ограничил доступ (гео/VPN/антибот). Для web нужен proxy на вашем домене.',status:403,notJson:true};
+        continue;
+      }
+      const ok=res.ok&&d&&d.ok!==false;
+      return{ok,data:d,status:res.status,error:ok?null:(d&&d.error)||('Ошибка '+res.status)};
+    }catch(e){
+      last={ok:false,network:true,error:String(e.message||e||'Нет соединения')};
+    }
+  }
+  return last;
+}
+
 async function rq0(path,o){o=o||{};
   const parseLoose=async(res)=>{
     const text=await res.text();
@@ -24,19 +85,7 @@ async function rq0(path,o){o=o||{};
     return null;
   };
   const viaBrowser=async()=>{
-    try{
-      const u=new URL(path,S.base);
-      if(o.query)for(const k in o.query)if(o.query[k]!==''&&o.query[k]!=null)u.searchParams.set(k,String(o.query[k]));
-      const h={'Accept':'application/json, text/plain, */*'};
-      if(S.key)h['X-API-KEY']=S.key;
-      let body;const method=o.method||'GET';
-      if(o.body&&method!=='GET'){h['Content-Type']='application/json';body=JSON.stringify(o.body)}
-      const res=await fetch(u,{method,headers:h,body,credentials:'include'});
-      const d=await parseLoose(res);
-      if(!d)return{ok:false,error:'Сервер вернул не JSON (HTTP '+res.status+')',status:res.status,notJson:true};
-      const ok=res.ok&&d&&d.ok!==false;
-      return{ok,data:d,status:res.status,error:ok?null:(d&&d.error)||('Ошибка '+res.status)};
-    }catch(e){return{ok:false,network:true,error:String(e.message||e||'Нет соединения')}}
+    return fetchApi(S.base, path, o);
   };
   if(window.sl&&window.sl.fetch){
     try{
@@ -58,7 +107,7 @@ async function rq0(path,o){o=o||{};
   return viaBrowser();
 }
 async function probeMirror(base){
-  const paths=['/api/native_ping.php','/api/native_home.php','/api/native_streamtalk.php'];
+  const paths=['/api/native_ping.php','/api/native_ping','/api/native_home.php','/api/native_home','/api/native_streamtalk.php','/api/native_streamtalk'];
   for(const path of paths){
     try{
       if(window.sl&&window.sl.fetch){

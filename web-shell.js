@@ -1,6 +1,14 @@
 /* StreamTalk Web shell: permanent app banner, deep link, SEO helpers */
 (function(){
   var C = window.__ST_CONFIG__ || {};
+  // Auto-hint: on tatnet deploy without CORS, prefer same-origin /st-api proxy when present
+  try{
+    if(/tatnet\.app$/i.test(location.hostname) && !C.apiBase && !C.proxyBase){
+      C.proxyBase = C.proxyBase || '/st-api';
+      // probe later; talk.js reads __ST_CONFIG__
+      window.__ST_CONFIG__ = C;
+    }
+  }catch(e){}
   function openApp(){
     var tried = false;
     function fallback(){
