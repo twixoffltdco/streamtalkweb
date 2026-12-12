@@ -32,15 +32,25 @@
     }
     ctx.restore();
   }
+  const FILTERS={off:'',cat:'hue-rotate(320deg) saturate(1.3)',dog:'sepia(.35) saturate(1.2)',glasses:'contrast(1.1)',sunglasses:'brightness(.85) contrast(1.15)',crown:'saturate(1.4) hue-rotate(20deg)',hearts:'hue-rotate(300deg) saturate(1.5)',moustache:'sepia(.5)',blush:'saturate(1.35) brightness(1.05)'};
+  function applyCssFilter(video,style){if(!video)return;video.style.filter=FILTERS[style]||FILTERS[normStyle(style)]||'';}
   ST.AR={
+    fallbackFilter(video,style){applyCssFilter(video,style);return {stream:null,setStyle(s){applyCssFilter(video,s)},stop(){if(video)video.style.filter=''}};},
+
     async start(video,sourceStream,style,onReady){ style=normStyle(style);
-      const face=await loadVision();const canvas=document.createElement('canvas');canvas.width=720;canvas.height=1280;canvas.className='ar-preview';
+      let face;
+      try{face=await loadVision()}catch(e){
+        console.warn('AR MediaPipe fail',e);
+        return ST.AR.fallbackFilter(video,style);
+      }
+      try{const canvas=document.createElement('canvas');canvas.width=720;canvas.height=1280;canvas.className='ar-preview';
       Object.assign(canvas.style,{position:'absolute',inset:'0',width:'100%',height:'100%',objectFit:'contain',zIndex:'1',pointerEvents:'none'});
       const host=video.closest('.hostroom');if(host)host.insertBefore(canvas,host.querySelector('.shade'));
       const ctx=canvas.getContext('2d',{alpha:false});let active=true,raf=0,last=0,current=style;
       const draw=()=>{if(!active)return;const now=performance.now();if(video.readyState>=2){const w=canvas.width,h=canvas.height;ctx.drawImage(video,0,0,w,h);if(now-last>70){last=now;try{const result=face.detectForVideo(video,now);const lm=result.faceLandmarks&&result.faceLandmarks[0];paint(ctx,lm,w,h,current)}catch(e){}}}raf=requestAnimationFrame(draw)};
       draw();const out=canvas.captureStream(24);sourceStream.getAudioTracks().forEach(t=>out.addTrack(t));
-      return {stream:out,canvas,setStyle(v){current=v},stop(){active=false;cancelAnimationFrame(raf);out.getTracks().forEach(t=>{try{t.stop()}catch(e){}});try{face.close()}catch(e){}canvas.remove()}};
+      return {stream:out,canvas,setStyle(v){current=normStyle(v)},stop(){active=false;cancelAnimationFrame(raf);out.getTracks().forEach(t=>{try{t.stop()}catch(e){}});try{face.close()}catch(e){}canvas.remove()}};
+      }catch(e){console.warn('AR start fail',e);return ST.AR.fallbackFilter(video,style);}
     }
   };
 })();

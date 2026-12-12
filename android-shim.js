@@ -18,6 +18,8 @@
     allowMirror:function(){return Promise.resolve(true)},
     keepAlive:function(on,t){try{B.keepAlive(T,!!on,String(t||''))}catch(e){}},
     enterPip:function(){try{if(B.enterPip)B.enterPip(T)}catch(e){}},
+    setPipWanted:function(on){try{if(B.setPipWanted)B.setPipWanted(T,!!on)}catch(e){}},
+    share:function(title,text,url){try{if(B.shareText)B.shareText(T,title||'StreamTalk',text||'',url||'')}catch(e){}},
     canPip:function(){try{return !!(B.canPip&&B.canPip(T))}catch(e){return false}},
     screenStream:function(){return new Promise(function(resolve,reject){try{
       if(screenStreamObj){resolve(screenStreamObj);return}

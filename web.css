@@ -1,0 +1,53 @@
+/* StreamTalk Web shell */
+#st-app-banner{
+  position:fixed;left:0;right:0;top:0;z-index:100;
+  background:linear-gradient(90deg,rgba(20,12,24,.96),rgba(40,10,30,.96));
+  border-bottom:1px solid rgba(254,44,85,.35);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  pointer-events:auto;
+}
+.st-ban-inner{
+  max-width:1100px;margin:0 auto;padding:8px 12px;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.st-ban-ico{
+  width:40px;height:40px;border-radius:12px;flex:0 0 auto;
+  background:linear-gradient(135deg,#fe2c55,#ff7a45);
+  box-shadow:0 4px 14px rgba(254,44,85,.35);
+}
+.st-ban-txt{flex:1;min-width:160px}
+.st-ban-txt b{display:block;font-size:13px;color:#fff;line-height:1.2}
+.st-ban-txt span{display:block;font-size:11px;color:#c8c8c8;margin-top:2px}
+.st-ban-actions{display:flex;gap:8px;flex-wrap:wrap}
+.st-ban-actions button{
+  border:0;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer;
+}
+.st-ban-open{background:#fe2c55;color:#fff}
+.st-ban-dl{background:#2a2a2a;color:#fff}
+body.has-app-banner #splash{padding-top:52px}
+body.has-app-banner #app,
+body.has-app-banner #side,
+body.has-app-banner #main{
+  /* keep feed usable under banner */
+}
+body.has-app-banner #side{padding-top:58px}
+body.has-app-banner #tabbar{/* banner top, tabbar bottom */}
+@media(max-width:899px){
+  body.has-app-banner #stage,
+  body.has-app-banner .feed,
+  body.has-app-banner .page{
+    padding-top:0;
+  }
+  body.has-app-banner #main{padding-top:56px}
+  .st-ban-inner{padding:8px 10px}
+  .st-ban-actions{width:100%}
+  .st-ban-actions button{flex:1}
+}
+@media(min-width:900px){
+  body.has-app-banner #main{padding-top:52px}
+  body.has-app-banner .feed{top:52px}
+}
+/* Don't cover compose / player controls */
+body.has-app-banner .chat-compose,
+body.has-app-banner .st-mini{z-index:90}
+body.st-web{background:#000}

@@ -6,7 +6,7 @@ if(!window.ST||!ST.ext)return;
 const {S,DB,ls,rq,esc,abs,fmt,ic,toast,sheet,popPage,head,openExternal,setTab,prefs,dn}=ST;const E=ST.ext;
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const API='/api/native_streamtalk.php';
-const APP_VER='2.3.1';
+const APP_VER='2.4.2-web';
 window.APP_VERSION=APP_VER;
 const avs=u=>u?' style="background-image:url('+esc(abs(u))+');background-size:cover;color:transparent"':'';
 const safeAva=a=>{a=String(a||'');return(/^\/[^/]/.test(a)||a.startsWith(S.base+'/'))?a:''};

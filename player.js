@@ -79,9 +79,9 @@ P.mount=function(box,o,cb){cb=cb||{};o=o||{};const base=cb.base||ORIGIN();
     v.addEventListener('playing',started);v.addEventListener('loadeddata',started);
     let bt=0;const bf=document.createElement('div');bf.className='pl-buf hide';bf.textContent='Плохое соединение… загрузка';box.appendChild(bf);const rmv=()=>{try{bf.remove()}catch(_){}};v.addEventListener('waiting',()=>{clearTimeout(bt);bt=setTimeout(()=>bf.classList.remove('hide'),2200)});v.addEventListener('playing',()=>{clearTimeout(bt);bf.classList.add('hide')});v.addEventListener('emptied',rmv);
     const play=()=>{const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>{});if(cb.onMuted)cb.onMuted()})};
-    const lim=a.t==='hls'?18000:14000;timer=setTimeout(()=>{if(cur===v&&!dead&&!(v.readyState>=2&&v.videoWidth>0))fail('Таймаут подключения')},lim);
+    const lim=a.t==='hls'?45000:35000;timer=setTimeout(()=>{if(cur===v&&!dead&&!(v.readyState>=2&&v.videoWidth>0))fail('Таймаут подключения')},lim);
     if(a.t==='hls'){
-      if(window.Hls&&Hls.isSupported()){hls=new Hls({enableWorker:true,maxBufferLength:24,manifestLoadingMaxRetry:2,levelLoadingMaxRetry:2,fragLoadingMaxRetry:3,startFragPrefetch:true});
+      if(window.Hls&&Hls.isSupported()){hls=new Hls({enableWorker:true,maxBufferLength:24,manifestLoadingMaxRetry:4,levelLoadingMaxRetry:4,fragLoadingMaxRetry:6,startFragPrefetch:true});
         hls.on(Hls.Events.MANIFEST_PARSED,(e,d)=>{play();if(cb.onLevels)cb.onLevels(d.levels.map((l,k)=>({idx:k,h:l.height||0,br:l.bitrate||0})),k=>{hls.currentLevel=k})});
         hls.on(Hls.Events.ERROR,(e,d)=>{if(!d||!d.fatal||cur!==v)return;
           if(d.type===Hls.ErrorTypes.NETWORK_ERROR&&recov<1){recov++;try{hls.startLoad()}catch(_){}return}
@@ -108,9 +108,10 @@ P.mount=function(box,o,cb){cb=cb||{};o=o||{};const base=cb.base||ORIGIN();
   if(!attempts.length){loading('');fail(o.emptyText||'Сейчас нет трансляции')}else run(0);
   const pipBtn=document.createElement('button');pipBtn.type='button';pipBtn.className='pl-pip hide';pipBtn.textContent='PiP';pipBtn.title='Картинка в картинке';
   pipBtn.onclick=e=>{e.stopPropagation();const v=cur&&cur.tagName==='VIDEO'?cur:null;
-    if(window.sl&&window.sl.enterPip){window.sl.enterPip();return}
+    if(window.sl&&window.sl.enterPip){try{window.sl.setPipWanted&&window.sl.setPipWanted(true)}catch(_){}window.sl.enterPip();return}
     if(v&&document.pictureInPictureEnabled&&!v.disablePictureInPicture){if(document.pictureInPictureElement)document.exitPictureInPicture().catch(()=>{});else v.requestPictureInPicture().catch(()=>{})}};
   box.appendChild(pipBtn);
+  try{if(cur&&cur.tagName==='VIDEO'){cur.addEventListener('play',()=>{try{window.sl&&window.sl.setPipWanted&&window.sl.setPipWanted(true)}catch(_){}});cur.addEventListener('pause',()=>{try{window.sl&&window.sl.setPipWanted&&window.sl.setPipWanted(false)}catch(_){}});cur.addEventListener('ended',()=>{try{window.sl&&window.sl.setPipWanted&&window.sl.setPipWanted(false)}catch(_){}})}}catch(_){}
   const syncPip=()=>{const v=cur&&cur.tagName==='VIDEO'?cur:null;const ok=!!(v&&((window.sl&&window.sl.enterPip)||(document.pictureInPictureEnabled!==false)));pipBtn.classList.toggle('hide',!ok);pipBtn.style.display=ok?'':'none'};
   const _run=run;run=function(i){const r=_run(i);setTimeout(syncPip,400);return r};
   return{get el(){return cur},video(){return cur&&cur.tagName==='VIDEO'?cur:null},next(){run((idx+1)%Math.max(1,attempts.length))},

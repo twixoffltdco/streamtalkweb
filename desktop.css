@@ -1,0 +1,120 @@
+/* StreamTalk — TikTok Desktop shell (ПК, не мобилка) */
+html, body { margin:0; height:100%; background:#000; color:#fff; overflow:hidden; }
+body.tt-desktop #app {
+  display: grid !important;
+  grid-template-columns: 240px 1fr;
+  height: 100vh;
+  width: 100vw;
+  max-width: none !important;
+  margin: 0 !important;
+  background: #000;
+}
+body.tt-desktop #side {
+  display: flex !important;
+  flex-direction: column;
+  width: 240px !important;
+  min-width: 240px !important;
+  padding: 20px 12px 16px;
+  border-right: 1px solid #1f1f1f;
+  background: #000;
+  overflow-y: auto;
+  z-index: 50;
+}
+body.tt-desktop #side .logo {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 22px; font-weight: 800; padding: 4px 10px 18px;
+  -webkit-app-region: drag;
+}
+body.tt-desktop #side .logo i {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: linear-gradient(135deg, #25f4ee, #fe2c55);
+}
+body.tt-desktop #side input {
+  background: #161616; border: 0; border-radius: 999px; color: #fff;
+  padding: 11px 16px; margin: 0 4px 14px; outline: none; font-size: 14px;
+  -webkit-app-region: no-drag;
+}
+body.tt-desktop #side button {
+  background: none; border: 0; color: #e8e8e8;
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 14px; border-radius: 12px;
+  font-size: 17px; font-weight: 650; cursor: pointer; text-align: left;
+  -webkit-app-region: no-drag;
+}
+body.tt-desktop #side button:hover { background: #ffffff10; }
+body.tt-desktop #side button.on { color: #fe2c55; background: #fe2c5514; }
+body.tt-desktop #side button.upl {
+  border: 1px solid #fe2c55; color: #fe2c55; justify-content: center; margin: 12px 4px 8px;
+}
+body.tt-desktop #side .hints {
+  margin-top: auto; font-size: 12px; color: #666; padding: 12px 10px; line-height: 1.45;
+}
+body.tt-desktop #tabbar { display: none !important; }
+body.tt-desktop #main {
+  display: flex; flex-direction: column; min-width: 0; position: relative;
+  background: #000;
+}
+body.tt-desktop #stage {
+  flex: 1; display: flex; justify-content: center; align-items: stretch;
+  overflow: hidden; background: #0a0a0a;
+}
+/* Центральная «телефонная» колонка как в TikTok Desktop */
+body.tt-desktop #stage > .feed,
+body.tt-desktop #stage #feed,
+body.tt-desktop #stage #lf,
+body.tt-desktop #stage > div.feed {
+  width: 400px !important;
+  max-width: 400px !important;
+  height: 100% !important;
+  margin: 0 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+  background: #000;
+  border-left: 1px solid #141414;
+  border-right: 1px solid #141414;
+}
+body.tt-desktop #stage .card {
+  height: 100% !important;
+  min-height: 100% !important;
+  scroll-snap-align: start;
+  position: relative;
+}
+body.tt-desktop #stage .top {
+  width: 400px; max-width: 400px; margin: 0 auto;
+  position: absolute; left: 50%; transform: translateX(-50%);
+  z-index: 30; top: 0;
+}
+body.tt-desktop #stage .page,
+body.tt-desktop #stage .page-full {
+  width: min(720px, 100%);
+  max-width: 720px;
+  margin: 0 auto;
+  height: 100%;
+  overflow: auto;
+  background: #0c0c0c;
+}
+/* Стрелки вверх/вниз справа от колонки */
+body.tt-desktop .tt-arrows {
+  position: fixed; right: calc(50% - 200px - 64px); top: 50%;
+  transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 12px; z-index: 40;
+}
+body.tt-desktop .tt-arrows button {
+  width: 48px; height: 48px; border-radius: 50%; border: 0;
+  background: #2f2f2f; color: #fff; cursor: pointer; font-size: 20px;
+}
+body.tt-desktop .tt-arrows button:hover { background: #3a3a3a; }
+body.tt-desktop .rail { right: 16px !important; }
+@media (min-width: 1280px) {
+  body.tt-desktop #app { grid-template-columns: 260px 1fr; }
+  body.tt-desktop #side { width: 260px !important; min-width: 260px !important; }
+  body.tt-desktop #stage > .feed,
+  body.tt-desktop #stage #feed,
+  body.tt-desktop #stage #lf { width: 420px !important; max-width: 420px !important; }
+  body.tt-desktop .tt-arrows { right: calc(50% - 210px - 64px); }
+}
+
+/* 2.3.0 tablet/desktop lock */
+body.tt-desktop .card .rail{right:14px!important;bottom:80px!important}
+body.tt-desktop #stage .feed{width:min(420px,92vw)!important;max-width:420px!important}

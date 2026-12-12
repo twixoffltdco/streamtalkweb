@@ -2,14 +2,27 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>StreamTalk</title>
+<title>StreamTalk — смотри видео, LIVE и общайся</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#000000">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://storage.googleapis.com; style-src 'self' 'unsafe-inline'; img-src * data: blob:; media-src * data: blob:; connect-src * data: blob: https://cdn.jsdelivr.net https://storage.googleapis.com; frame-src https: http:; font-src 'self' data:; worker-src 'self' blob: https://cdn.jsdelivr.net;">
+<meta name="description" content="StreamTalk — социальная видеоплатформа: лента, LIVE, сообщения, музыка и сообщество.">
+<meta name="application-name" content="StreamTalk">
+<meta property="og:title" content="StreamTalk">
+<meta property="og:description" content="Смотри видео, выходи в эфир и общайся в StreamTalk">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StreamTalk">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="StreamTalk">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='14' width='64' height='64' fill='%23fe2c55'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' fill='white' font-family='sans-serif'%3EST%3C/text%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://storage.googleapis.com; style-src 'self' 'unsafe-inline'; img-src * data: blob:; media-src * data: blob:; connect-src * data: blob: https://cdn.jsdelivr.net https://storage.googleapis.com https://libretranslate.com https://translate.argosopentech.com; frame-src https: http:; font-src 'self' data:; worker-src 'self' blob: https://cdn.jsdelivr.net;">
 <link rel="stylesheet" href="talk.css">
 <link rel="stylesheet" href="desktop.css">
+<link rel="stylesheet" href="web.css">
 </head>
-<body>
+<body class="st-web">
 <div id="splash"><div class="lg"></div><b>StreamTalk</b></div>
 <div id="app">
   <aside id="side">
@@ -17,19 +30,19 @@
     <input id="sidesearch" placeholder="Поиск" autocomplete="off">
     <button data-tab="home" class="on"><i data-i="home"></i><span>Для вас</span></button>
     <button data-tab="live"><i data-i="live"></i><span>LIVE</span></button>
-    <button data-tab="friends"><i data-i="users"></i><span>Друзья</span></button>
+    <button data-tab="friends"><i data-i="users"></i><span>Подписки</span></button>
     <button data-tab="inbox"><i data-i="msg"></i><span>Сообщения</span></button>
     <button data-tab="me"><i data-i="user"></i><span>Профиль</span></button>
     <button data-tab="plus" class="upl"><i data-i="plus"></i><span>Создать</span></button>
     <button data-tab="svc"><i data-i="globe"></i><span>Сервисы</span></button>
     <button data-tab="set"><i data-i="gear"></i><span>Настройки</span></button>
-    <div class="hints">Стрелки вверх/вниз — следующее видео<br>Пробел — пауза · L — лайк · M — звук</div>
+    <div class="hints">Стрелки — следующее видео<br>Пробел — пауза · L — лайк</div>
   </aside>
   <div id="main">
     <div id="stage"></div>
     <nav id="tabbar">
       <button data-tab="home" class="on"><i data-i="home"></i><span>Главная</span></button>
-      <button data-tab="friends"><i data-i="users"></i><span>Друзья</span></button>
+      <button data-tab="friends"><i data-i="users"></i><span>Подписки</span></button>
       <button data-tab="plus" class="plus"><b>+</b></button>
       <button data-tab="inbox"><i data-i="msg"></i><span>Входящие</span><em id="badge" class="hide"></em></button>
       <button data-tab="me"><i data-i="user"></i><span>Профиль</span></button>
@@ -38,6 +51,8 @@
 </div>
 <div id="sheet-root"></div>
 <div id="toast"></div>
+<script src="config.js"></script>
+<script src="web-shell.js"></script>
 <script src="android-shim.js"></script>
 <script src="vendor/hls.min.js"></script>
 <script src="icons.js"></script>
@@ -47,6 +62,9 @@
 <script src="ar-masks.js"></script>
 <script src="live.js"></script>
 <script src="community.js"></script>
+<script src="nextgen.js"></script>
+<script src="messenger-plus.js"></script>
+<script src="mobile-experience.js"></script>
 <script src="desktop-ui.js"></script>
 </body>
 </html>
